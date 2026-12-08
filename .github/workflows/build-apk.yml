@@ -3,7 +3,8 @@ name: Build Ashkan Sazeh APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -25,13 +26,14 @@ jobs:
       - name: Build APK
         run: |
           cd ashkansaze_android
-flutter create . --platforms=android
-flutter pub get
-flutter build apk --release
+          flutter create . --platforms=android
+          flutter pub get
+          flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ashkansaze-android-apk
           path: ashkansaze_android/build/app/outputs/flutter-apk/app-release.apk
+
 
