@@ -1,1 +1,36 @@
 
+name: Build Ashkan Sazeh APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Extract project
+        run: unzip -o ashkansaze_android_phone_build.zip -d .
+
+      - name: Build APK
+        run: |
+          cd ashkansaze_android
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ashkansaze-android-apk
+          path: ashkansaze_android/build/app/outputs/flutter-apk/app-release.apk
+
